@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reward Stars for My Daughter</title>
+<style>
+  :root {
+    --sage: #5F7A4A;
+    --cream: #F4EFE6;
+    --olive: #2C2A1F;
+    --warm: #FBFAF6;
+    --gold: #D4AF37;
+    --red: #C41E3A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', serif;
+    background: url('imagine_images/ee434c50-d86e-4a84-bb5d-0229cb45ab29.jpg') center/cover fixed;
+    color: var(--olive);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .app {
+    background: rgba(251, 250, 246, 0.92);
+    border-radius: 24px;
+    padding: 30px 24px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    text-align: center;
+  }
+  .photo-container {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 16px;
+  }
+  .photo-container img.child-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--gold);
+    box-shadow: 0 8px 20px rgba(212,175,55,0.4);
+  }
+  .photo-container .placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: url('imagine_images/02605b84-4e72-4151-8311-6f9579e422da.jpg') center/cover;
+    border: 6px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sage);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .name {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--sage);
+    margin-bottom: 8px;
+    outline: none;
+  }
+  .name[contenteditable]:hover {
+    background: rgba(95,122,74,0.1);
+    border-radius: 8px;
+  }
+  .subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 24px;
+  }
+  .stars-display {
+    font-size: 64px;
+    color: var(--gold);
+    font-weight: bold;
+    margin: 10px 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .progress-text {
+    font-size: 18px;
+    margin-bottom: 20px;
+    min-height: 28px;
+  }
+  .star-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 16px 0 24px;
+  }
+  .star-slot {
+    width: 42px;
+    height: 42px;
+    background: url('imagine_images/975e485d-c6c0-4af1-884e-71a9772e6fe9.jpg') center/contain no-repeat;
+    animation: starPop 0.45s ease-out;
+    filter: drop-shadow(0 2px 4px rgba(212,175,55,0.5));
+  }
+  @keyframes starPop {
+    0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+    60% { transform: scale(1.25) rotate(5deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  .buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 20px 0;
+  }
+  button {
+    padding: 14px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    transition: transform 0.1s, box-shadow 0.2s;
+  }
+  button:active { transform: scale(0.96); }
+  .add-btn {
+    background: var(--sage);
+    color: white;
+    box-shadow: 0 4px 12px rgba(95,122,74,0.4);
+  }
+  .remove-btn {
+    background: #eee;
+    color: var(--olive);
+  }
+  .reset-btn {
+    background: transparent;
+    color: #999;
+    font-size: 14px;
+    margin-top: 10px;
+    text-decoration: underline;
+  }
+  .upload-btn {
+    background: var(--gold);
+    color: white;
+    margin-top: 8px;
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+  .celebration {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .celebration.show { display: flex; }
+  .celebration-box {
+    background: var(--warm);
+    border-radius: 24px;
+    padding: 30px;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .celebration-box img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 16px;
+  }
+  .celebration h2 {
+    color: var(--red);
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  .celebration p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .close-btn {
+    background: var(--sage);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 50px;
+  }
+  input[type="file"] { display: none; }
+  .jar {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 10px;
+    background: url('imagine_images/6f001cce-6553-4b45-8a55-14f72bac76b7.jpg') center/contain no-repeat;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="photo-container" id="photoContainer">
+    <div class="placeholder" id="placeholder" onclick="document.getElementById('photoUpload').click()">
+      Tap to add<br>her photo
+    </div>
+    <img class="child-photo" id="childPhoto" style="display:none;">
+  </div>
+  <input type="file" id="photoUpload" accept="image/*">
+  <button class="upload-btn" onclick="document.getElementById('photoUpload').click()">Change Photo</button>
+
+  <div class="name" id="childName" contenteditable="true" spellcheck="false">My Daughter</div>
+  <div class="subtitle">Every kind, gentle & thoughtful moment earns a star ✨</div>
+
+  <div class="jar"></div>
+  <div class="stars-display" id="starCount">0</div>
+  <div class="progress-text" id="progressText">Earn 10 stars for the Elf to return!</div>
+
+  <div class="star-row" id="starRow"></div>
+
+  <div class="buttons">
+    <button class="add-btn" id="addBtn">+ Star<br><small>Gentle • Kind • Thoughtful</small></button>
+    <button class="remove-btn" id="removeBtn">− Star</button>
+  </div>
+  <button class="reset-btn" id="resetBtn">Reset all stars (parent only)</button>
+</div>
+
+<div class="celebration" id="celebration">
+  <div class="celebration-box">
+    <img src="imagine_images/4eab572a-db9f-425c-a3cf-c515b2922679.jpg" alt="Elf on the Shelf">
+    <h2>The Elf is Back! 🎄</h2>
+    <p>She has earned 10 stars!<br>The Elf has returned to our house to watch her and report back to Santa Claus.</p>
+    <p style="font-size:16px; color:#666;">Keep being gentle, kind, and thoughtful!</p>
+    <button class="close-btn" onclick="closeCelebration()">Yay!</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 10;
+let stars = parseInt(localStorage.getItem('rewardStars') || '0');
+let childName = localStorage.getItem('childName') || 'My Daughter';
+let photoData = localStorage.getItem('childPhoto');
+
+const starCountEl = document.getElementById('starCount');
+const progressTextEl = document.getElementById('progressText');
+const starRowEl = document.getElementById('starRow');
+const childNameEl = document.getElementById('childName');
+const childPhotoEl = document.getElementById('childPhoto');
+const placeholderEl = document.getElementById('placeholder');
+const celebrationEl = document.getElementById('celebration');
+
+function init() {
+  childNameEl.textContent = childName;
+  if (photoData) {
+    childPhotoEl.src = photoData;
+    childPhotoEl.style.display = 'block';
+    placeholderEl.style.display = 'none';
+  }
+  buildStars();
+  updateDisplay();
+}
+
+function buildStars() {
+  starRowEl.innerHTML = '';
+  for (let i = 0; i < stars; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'star-slot';
+    starRowEl.appendChild(slot);
+  }
+}
+
+function updateDisplay() {
+  starCountEl.textContent = stars;
+  buildStars();
+  localStorage.setItem('rewardStars', stars);
+  if (stars >= TOTAL) {
+    progressTextEl.innerHTML = '<strong style="color:#C41E3A">10 stars! The Elf has returned!</strong>';
+    if (!celebrationEl.classList.contains('shown')) {
+      setTimeout(() => {
+        celebrationEl.classList.add('show');
+        celebrationEl.classList.add('shown');
+      }, 300);
+    }
+  } else {
+    const remaining = TOTAL - stars;
+    progressTextEl.textContent = remaining === 1
+      ? '1 more star until the Elf returns!'
+      : `${remaining} more stars until the Elf returns!`;
+    celebrationEl.classList.remove('show', 'shown');
+  }
+}
+
+document.getElementById('addBtn').onclick = () => {
+  if (stars < TOTAL) {
+    stars++;
+    updateDisplay();
+    starCountEl.style.transform = 'scale(1.2)';
+    setTimeout(() => starCountEl.style.transform = 'scale(1)', 150);
+  }
+};
+
+document.getElementById('removeBtn').onclick = () => {
+  if (stars > 0) {
+    stars--;
+    updateDisplay();
+  }
+};
+
+document.getElementById('resetBtn').onclick = () => {
+  if (confirm('Reset all stars back to zero?')) {
+    stars = 0;
+    celebrationEl.classList.remove('show', 'shown');
+    updateDisplay();
+  }
+};
+
+childNameEl.oninput = () => {
+  childName = childNameEl.textContent.trim() || 'My Daughter';
+  localStorage.setItem('childName', childName);
+};
+
+document.getElementById('photoUpload').onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    photoData = ev.target.result;
+    childPhotoEl.src = photoData;
+    childPhotoEl.style.display = 'block';
+    placeholderEl.style.display = 'none';
+    localStorage.setItem('childPhoto', photoData);
+  };
+  reader.readAsDataURL(file);
+};
+
+function closeCelebration() {
+  celebrationEl.classList.remove('show');
+}
+
+init();
+</script>
+</body>
+</html>
